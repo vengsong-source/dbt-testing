@@ -1,14 +1,11 @@
 version: 2
 
 metrics:
-  # simple: a measure, exposed as a metric
   - name: total_revenue
     label: Total Revenue (net, local ccy)
     type: simple
     type_params:
-      measure:
-        name: net_revenue
-        filter: "{{ Dimension('order__is_cancelled') }} = '0'"
+      measure: net_revenue
 
   - name: units_sold
     label: Units Sold
@@ -21,21 +18,4 @@ metrics:
     type: simple
     type_params:
       measure: order_count
-
-  # ratio: one metric divided by another
-  - name: aov
-    label: Average Order Value
-    type: ratio
-    type_params:
-      numerator: total_revenue
-      denominator: orders
-
-  # derived: arithmetic on other metrics
-  - name: margin_pct
-    label: Margin %
-    type: derived
-    type_params:
-      expr: total_margin / nullif(total_revenue, 0) * 100
-      metrics:
-        - name: total_margin
-        - name: total_revenue
+      
