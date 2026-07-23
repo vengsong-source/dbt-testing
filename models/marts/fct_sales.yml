@@ -1,0 +1,65 @@
+version: 2
+
+semantic_models:
+  - name: sales
+    description: One row per order line
+    model: ref('fct_sales')
+    defaults:
+      agg_time_dimension: order_date
+
+    entities:
+      - name: order
+        type: primary
+        expr: order_no
+      - name: customer
+        type: foreign
+        expr: customer_no
+      - name: item
+        type: foreign
+        expr: item_no
+
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: sales_channel
+        type: categorical
+      - name: country_name
+        type: categorical
+      - name: brand_name
+        type: categorical
+      - name: brand_type          # Private Label vs Third Party
+        type: categorical
+      - name: category
+        type: categorical
+      - name: subcategory
+        type: categorical
+      - name: current_segment
+        type: categorical
+      - name: is_cancelled
+        type: categorical
+        expr: cancelled
+
+    measures:
+      - name: net_revenue
+        expr: net_amount_lcy
+        agg: sum
+      - name: gross_revenue
+        expr: gross_amount_lcy
+        agg: sum
+      - name: discount_given
+        expr: net_discount_amount_lcy
+        agg: sum
+      - name: units
+        expr: quantity
+        agg: sum
+      - name: total_margin
+        expr: margin
+        agg: sum
+      - name: order_count
+        expr: order_no
+        agg: count_distinct
+      - name: customer_count
+        expr: customer_no
+        agg: count_distinct

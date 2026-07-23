@@ -1,0 +1,21 @@
+select
+    order_no,
+    invoice_no,
+    customer_no,
+    item_no,
+    cast(order_date as date) as order_date,
+    sales_channel,
+    country_name,
+    brand_name,
+    brand_type,
+    category,
+    subcategory,
+    current_segment,
+    cancelled,
+    quantity,
+    net_amount_lcy,
+    gross_amount_lcy,
+    net_discount_amount_lcy,
+    unit_cost_lcy,
+    margin
+from {{ source('datalake', 'enriched_sales') }}

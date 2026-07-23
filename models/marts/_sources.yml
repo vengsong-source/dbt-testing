@@ -1,0 +1,6 @@
+version: 2
+sources:
+  - name: datalake
+    schema: "bb-prd-datalake"
+    tables:
+      - name: enriched_sales
