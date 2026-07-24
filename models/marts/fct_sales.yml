@@ -4,6 +4,8 @@ semantic_models:
   - name: sales
     description: One row per order line
     model: ref('fct_sales')
+    defaults:
+      agg_time_dimension: order_date
 
     entities:
       - name: order
@@ -17,6 +19,10 @@ semantic_models:
         expr: item_no
 
     dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
       - name: sales_channel
         type: categorical
       - name: country_name
